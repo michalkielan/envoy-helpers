@@ -1,0 +1,19 @@
+services:
+  envoy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: envoy
+    restart: unless-stopped
+    ports:
+      - "80:8080"
+      - "9901:9901"
+    volumes:
+      - /$HOME/envoy/config/envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - /$HOME/envoy/logs:/var/log/envoy
+    environment:
+      - TZ=Europe/Warsaw
+    command: >
+      envoy
+      -c /etc/envoy/envoy.yaml
+      --log-level info
